@@ -5,9 +5,9 @@ services:
     container_name: meeting-recorder
     restart: unless-stopped
     ports:
-      # 호스트 포트: NAS의 다른 컨테이너와 충돌 회피 위해 8001 사용
-      # nginx reverse proxy로만 노출할 거면 ports 섹션을 지우고 expose만 두면 됨
-      - "8001:8000"
+      # 호스트 포트 9999 (라우터에서 외부 9999로 포트포워딩됨).
+      # HTTPS는 DSM 역방향 프록시(443 → localhost:9999)에서 별도 종단.
+      - "9999:8000"
     environment:
       WHISPER_MODEL: ${WHISPER_MODEL:-base}
       WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
