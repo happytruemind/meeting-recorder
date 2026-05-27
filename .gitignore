@@ -1,0 +1,46 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+.venv/
+venv/
+env/
+ENV/
+*.egg-info/
+.pytest_cache/
+
+# Environment variables (절대 커밋 금지)
+.env
+.env.local
+*.env.backup
+
+# IDE / Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# 런타임 데이터 (사용자 업로드, 녹음, 모델 캐시 등)
+uploads/
+recordings/
+meetings/
+models/
+*.wav
+*.mp3
+*.m4a
+*.flac
+*.ogg
+*.webm
+*.mp4
+
+# 로그
+*.log
+logs/
+
+# OS / 임시
+.tmp/
+tmp/
