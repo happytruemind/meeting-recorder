@@ -1,0 +1,20 @@
+services:
+  meeting-recorder:
+    build: .
+    image: meeting-recorder:latest
+    container_name: meeting-recorder
+    restart: unless-stopped
+    ports:
+      # 호스트 포트: NAS의 다른 컨테이너와 충돌 회피 위해 8001 사용
+      # nginx reverse proxy로만 노출할 거면 ports 섹션을 지우고 expose만 두면 됨
+      - "8001:8000"
+    environment:
+      WHISPER_MODEL: ${WHISPER_MODEL:-base}
+      WHISPER_COMPUTE_TYPE: ${WHISPER_COMPUTE_TYPE:-int8}
+      WHISPER_DEVICE: ${WHISPER_DEVICE:-cpu}
+      DEFAULT_LANGUAGE: ${DEFAULT_LANGUAGE:-ko}
+    volumes:
+      # 모델 캐시 — 컨테이너 재시작에도 모델 재다운로드 방지
+      - ./models:/app/models
+      # 업로드 임시 디렉터리
+      - ./uploads:/app/uploads
