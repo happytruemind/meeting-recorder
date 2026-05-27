@@ -2,3 +2,6 @@ fastapi==0.115.0
 uvicorn[standard]==0.30.6
 python-multipart==0.0.12
 faster-whisper==1.1.0
+# huggingface_hub 1.x가 모델 다운로드에서 requests를 동적으로 사용하지만
+# 명시 의존성에 두지 않아 누락되는 케이스가 있어 직접 고정
+requests>=2.31
