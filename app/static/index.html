@@ -4,8 +4,61 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Meeting Recorder</title>
+  <link rel="stylesheet" href="/static/style.css" />
 </head>
 <body>
-  <p>준비 중...</p>
+  <main class="page">
+    <header class="header">
+      <h1>Meeting Recorder</h1>
+      <p class="sub">음성 파일을 텍스트 스크립트로 변환합니다</p>
+    </header>
+
+    <hr class="rule" />
+
+    <section class="controls">
+      <div class="row">
+        <button id="fileBtn" class="btn ghost" type="button">파일 선택</button>
+        <input id="fileInput" type="file"
+               accept=".mp3,.wav,.m4a,.flac,.ogg,.webm,.mp4,audio/*,video/*"
+               hidden />
+        <button id="recordBtn" class="btn ghost" type="button">● 녹음 시작</button>
+        <span id="timer" class="timer"></span>
+        <span id="fileLabel" class="muted">선택된 파일 없음</span>
+      </div>
+
+      <div class="row">
+        <label class="label">언어
+          <select id="langSelect">
+            <option value="ko" selected>ko 한국어</option>
+            <option value="en">en 영어</option>
+            <option value="ja">ja 일본어</option>
+            <option value="zh">zh 중국어</option>
+            <option value="auto">auto 자동 감지</option>
+          </select>
+        </label>
+        <button id="transcribeBtn" class="btn primary" type="button">변환 시작</button>
+      </div>
+
+      <div id="status" class="status muted">대기 중</div>
+      <div id="progress" class="progress" hidden><span class="bar"></span></div>
+    </section>
+
+    <hr class="rule" />
+
+    <section class="script">
+      <div class="script-head">
+        <h2>스크립트</h2>
+        <div class="script-actions">
+          <button id="clearBtn" class="btn ghost small" type="button">지우기</button>
+          <button id="copyBtn" class="btn ghost small" type="button">복사</button>
+          <button id="saveBtn" class="btn ghost small" type="button">저장</button>
+        </div>
+      </div>
+      <textarea id="transcript" class="transcript" placeholder="여기에 변환된 텍스트가 표시됩니다." spellcheck="false"></textarea>
+      <div id="meta" class="meta muted"></div>
+    </section>
+  </main>
+
+  <script src="/static/app.js"></script>
 </body>
 </html>

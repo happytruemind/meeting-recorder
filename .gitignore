@@ -40,6 +40,8 @@ models/
 # 로그
 *.log
 logs/
+uvicorn.out
+uvicorn.err
 
 # OS / 임시
 .tmp/
